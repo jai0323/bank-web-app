@@ -214,6 +214,16 @@ public class MainController extends HttpServlet {
 			request.setAttribute("employees", employees);
 			dispatcher.forward(request, response);
 			break;
+			
+		case "viewEmployeeDetails":
+			emp_id = request.getParameter("empid");
+			
+			employee = db.getEmployee(emp_id);
+			System.out.println(employee);
+			dispatcher = request.getRequestDispatcher("admin_emp_details.jsp");
+			request.setAttribute("employee", employee);
+			dispatcher.forward(request, response);
+			break;
 
 		case "newEmployee":
 			name = request.getParameter("name");
