@@ -22,7 +22,7 @@
     <%
   Employee emp=(Employee)session.getAttribute("employee");
   %>
-  <a href="#" class="rounded-circle bg-light" style="float: right;margin-left:auto;margin-right:0"> <h4>&nbsp;  <%=emp.getName() %>  &nbsp;</h4> </a>
+  <a href="#" class="text-light" style="float: right;margin-left:auto;margin-right:0"> <h4>&nbsp;  <%=emp.getName() %>  &nbsp;</h4> </a>
   
 </nav>
 

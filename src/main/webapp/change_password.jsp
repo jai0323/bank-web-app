@@ -21,7 +21,7 @@
   <%
   User customer=(User)session.getAttribute("user");
   %>
-  <a href="MainController?task=myAccountDetails" class="rounded-circle bg-light" style="float: right;margin-left:auto;margin-right:0"> <h4>&nbsp;  Customer  &nbsp;</h4> </a>
+  <a href="MainController?task=myAccountDetails" class="text-light" style="float: right;margin-left:auto;margin-right:0"> <h4>&nbsp;  Customer  &nbsp;</h4> </a>
   
 </nav>
 
@@ -38,12 +38,7 @@
      <li class="nav-item">
       <a class="nav-link text-white" href="MainController?task=myAccountDetails">Account   &nbsp;&nbsp;|</a>
     </li>
-    <li class="nav-item ">
-      <a class="nav-link text-white" href="#">About   &nbsp;&nbsp;|</a>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link text-white" href="#">Contact  &nbsp; &nbsp;|</a>
-    </li>
+   
     
     
   </ul>

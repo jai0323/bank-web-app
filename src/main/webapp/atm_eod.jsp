@@ -1,4 +1,3 @@
-<%@page import="java.util.List"%>
 <%@page import="com.banking.beans.*"%>
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
@@ -7,217 +6,136 @@
 <head>
 <meta charset="ISO-8859-1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.slim.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <title>ATM</title>
 </head>
 <body>
-<nav class="navbar navbar-expand-sm  bg-primary navbar-dark ">
-   <a class="navbar-brand" href="#">
-    <img src="images/bank_logo.png" alt="Logo" style="width:50px;">
-  </a>
-  <h3><a class="navbar-brand" href="#">FAST MONEY</a></h3>
-    <%
-  Employee emp=(Employee)session.getAttribute("employee");
-    Cashinhand c=(Cashinhand)request.getAttribute("cashinhand");
-  %>
-  <a href="#" class="rounded-circle bg-light" style="float: right;margin-left:auto;margin-right:0"> <h4>&nbsp;  <%=emp.getName() %>  &nbsp;</h4> </a>
-  
-</nav>
-
-<nav class="navbar navbar-expand-sm bg-primary">
-
-  <!-- Links -->
-  <ul class="navbar-nav " style="margin-left:20px">
-  <li class="nav-item">
-      <a class="nav-link text-white " href="MainController?task=cashier_home">Home   &nbsp;&nbsp;|</a> 
-    </li>
-     <li class="nav-item">
-      <a class="nav-link text-white" href="MainController?task=customer_details">Account Details &nbsp;&nbsp;|</a>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link text-white" href="MainController?task=goto_exchange">Exchange &nbsp;&nbsp;|</a>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link text-white" href="MainController?task=transaction">Transactions &nbsp;&nbsp;|</a>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link text-white" href="MainController?task=atm_eod">ATM &nbsp;&nbsp;|</a>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link text-white" href="MainController?task=bna_eod">BNA &nbsp;&nbsp;|</a>
-    </li>
-     <li class="nav-item">
-      <a class="nav-link text-white" href="officer_password.jsp">Change Password  </a>
-    </li>
-
-
-  </ul>
-   <span style="float: right;margin-left:auto;margin-right:0">
-   <a href="MainController?task=logout_officer" class="btn btn-success bg-warning border border-danger " > Logout </a>
-   </span>
-</nav>
-
-<br>
-
 <%
- String message=(String)request.getAttribute("message");
- if(message!=null)
- {
-	 %>
-	    <div class="col-sm-12">
-	   	<div class="alert alert-info alert-dismissible fade show" style="width:50%;margin-left: 25%; " >
-		 <button type="button" class="close" data-dismiss="alert">&times;</button>
-		 <strong><%=message %></strong>
-		</div>
-		</div>
-			 
-	 <% 
- }
- Atm_eod atm=(Atm_eod)request.getAttribute("atm");
- 
- %>
- <div class="container">
- <form class="" action="MainController" method="post">
-    <table>
-    	<tr>
-		    <td>
-		    	<div class="form-inline m-2">
-	 				<label  class="px-4">Account :</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-	   				<input type="text" class="form-control" name="acc_no" id="acc_no" required="required" value="<%=atm.getAcc_no()%>:ATM">
- 				</div>
-		    </td>
-		    <td>
-		    	<div class="form-inline m-2">
-				 	<label  class="px-4">Opening Bal Amt :</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-				    <input type="number" class="form-control" name="opening_bal" id="opening_bal" required="required"value="<%=atm.getOpening_bal()%>">
-			 	</div>
-		    </td>
-	    </tr>
-	    <tr>
-		    <td>
-		       <div class="form-inline m-2">
-	 				<label  class="px-4">AMT Dispense Amt :</label>
-				    <input type="number" class="form-control" name="dispense" id="dispense" required="required" value="<%=atm.getOpening_bal()-atm.getCur_bal()%>">
-			   </div>
-		    </td>
-		    <td>
-		     <div class="form-inline m-2">
-			 	<label  class="px-4">Rem Cassettes 2000 :</label>&nbsp;
-			    <input type="number" class="form-control" name="r2000" id="r2000" required="required" value="<%=atm.getN2000()%>">
-		 	</div>		     
-		    </td>
-	    </tr>
-	    <tr>
-		    <td>
-		    	<div class="form-inline m-2">
-				 	<label  class="px-4">Rem Cassettes 500 :</label>&nbsp;
-				    <input type="number" class="form-control" name="r500" id="r500" required="required" value="<%=atm.getN500()%>">
-		 	   </div>
-		    </td>
-		    <td>
-		    	<div class="form-inline m-2">
-				 	<label  class="px-4">Rem Cassettes 200 :</label>&nbsp;&nbsp;&nbsp;
-				    <input type="number" class="form-control" name="r200" id="r200" required="required" value="<%=atm.getN200()%>">
-			 	</div>
-		    </td>
-	    </tr>
-	    <tr>
-		    <td>
-		    	<div class="form-inline m-2">
-				 	<label  class="px-4">Rem Cassettes 100 :</label>&nbsp;
-				    <input type="number" class="form-control" name="r100" id="r100" required="required" value="<%=atm.getN100()%>">
-			 	</div>
-		    </td>
-		    <td>
-		    	<div class="form-inline m-2">
-				 	<label  class="px-4">Rem Cassettes 50 :</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-				    <input type="number" class="form-control" name="r50" id="r50" required="required" value="<%=atm.getN50()%>">
-			 	</div>
-		    </td>
-	    </tr>
-	    <tr>
-	    <td>
-	    	<div class="form-inline m-2">
-		 	<label  class="px-4">Drawing Power :</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-		    <input type="number" class="form-control" name="drawingPower" id="drawingPower" required="required" value="100000">
-	 	</div>
-	    </td>
-	    </tr>
-	    
-    </table>
- 	<hr>
- 	    <table>
-    	<tr>
-		    <td>
-		    	<div class="form-inline m-2">
-	 				<label  class="px-4">Add Phys Cash 2000 :</label>
-	   				<input type="text" class="form-control" name="n2000" id="n2000" required="required">
- 				</div>
-		    </td>
-		    <td>
-		    	<div class="form-inline m-2">
-				 	<label  class="px-4">Add Phys Cash 500 :</label>&nbsp;
-				    <input type="number" class="form-control" name="n500" id="n500" required="required">
-			 	</div>
-		    </td>
-	    </tr>
-	    <tr>
-		    <td>
-		       <div class="form-inline m-2">
-	 				<label  class="px-4">Add Phys Cash 200 :</label>&nbsp;&nbsp;
-				    <input type="number" class="form-control" name="n200" id="n200" required="required">
-			   </div>
-		    </td>
-		    <td>
-		     <div class="form-inline m-2">
-			 	<label  class="px-4">Add Phys Cash 100 :</label>&nbsp;
-			    <input type="number" class="form-control" name="n100" id="n100" required="required">
-		 	</div>		     
-		    </td>
-	    </tr>
-	    <tr>
-		    <td>
-		    	<div class="form-inline m-2">
-				 	<label  class="px-4">Add Phys Cash 50:</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-				    <input type="number" class="form-control" name="n50" id="n50" required="required">
-		 	   </div>
-		    </td>
-		    <td>
-		    	<div class="form-inline m-2">
-				 	<label  class="px-4">Add Phys Cash Total:</label>
-				    <input type="number" class="form-control" name="addTotal" id="addTotal" required="required">
-			 	</div>
-		    </td>
-	    </tr>
-	    
-	    
-    </table>
-    <hr>
- 	 <table>
-    	<tr>
-		    <td>
-		    	<div class="form-inline m-2">
-	 				<label  class="px-4">ATM Replenished :</label>
-	   				<input type="text" class="form-control" name="replenished" id="replenished" required="required">
- 				</div>
-		    </td>
-		    <td>
-		    	<div class="form-inline m-2">
-				 	<label  class="px-4">Net Closing Bal :</label>
-				    <input type="number" class="form-control" name="closing_bal" id="closing_bal" required="required">
-			 	</div>
-		    </td>
-	    </tr>
-	    	    
-    </table>
-    <br>
-  <div class="m-2 px-4 "><button type="submit" class="btn btn-primary px-4" name="task" value="atm">Submit</button></div>
-  <br><br>
-</form>
-  <script src="atm_eod.js"></script>
- </div>
+   Employee emp = (Employee) session.getAttribute("employee");
+   Cashinhand c = (Cashinhand) request.getAttribute("cashinhand");
+   Atm_eod atm = (Atm_eod) request.getAttribute("atm");
+   String message = (String) request.getAttribute("message");
+%>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-sm bg-primary navbar-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+      <img src="images/bank_logo.png" alt="Logo" style="width:50px;">
+    </a>
+    <h3 class="navbar-brand">FAST MONEY</h3>
+    <span class="ms-auto bg-light rounded px-3 py-1">
+      <%= emp.getName() %>
+    </span>
+  </div>
+</nav>
+
+<!-- Sub Navbar -->
+<nav class="navbar navbar-expand-sm bg-primary">
+  <div class="container-fluid">
+    <ul class="navbar-nav">
+      <li class="nav-item"><a class="nav-link text-white" href="MainController?task=cashier_home">Home</a></li>
+      <li class="nav-item"><a class="nav-link text-white" href="MainController?task=customer_details">Account Details</a></li>
+      <li class="nav-item"><a class="nav-link text-white" href="MainController?task=goto_exchange">Exchange</a></li>
+      <li class="nav-item"><a class="nav-link text-white" href="MainController?task=transaction">Transactions</a></li>
+      <li class="nav-item"><a class="nav-link text-white" href="MainController?task=atm_eod">ATM</a></li>
+      <li class="nav-item"><a class="nav-link text-white" href="MainController?task=bna_eod">BNA</a></li>
+      <li class="nav-item"><a class="nav-link text-white" href="officer_password.jsp">Change Password</a></li>
+    </ul>
+    <a href="MainController?task=logout_officer" class="btn btn-warning btn-sm ms-auto">Logout</a>
+  </div>
+</nav>
+
+<!-- Message -->
+<% if(message != null) { %>
+  <div class="alert alert-info alert-dismissible fade show mx-auto mt-3 w-50" role="alert">
+    <strong><%= message %></strong>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+<% } %>
+
+<div class="container mt-4">
+  <form action="MainController" method="post" class="needs-validation" novalidate>
+
+    <!-- Opening Details -->
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label class="form-label">Account</label>
+        <input type="text" class="form-control" name="acc_no" value="<%= atm.getAcc_no() %>:ATM" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Opening Balance</label>
+        <input type="number" class="form-control" name="opening_bal" value="<%= atm.getOpening_bal() %>" required>
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label class="form-label">Dispensed Amount</label>
+        <input type="number" class="form-control" name="dispense" value="<%= atm.getOpening_bal() - atm.getCur_bal() %>" readonly>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Drawing Power</label>
+        <input type="number" class="form-control" name="drawingPower" value="100000" required>
+      </div>
+    </div>
+
+    <!-- Remaining Cassettes -->
+    <h5 class="mt-4">Remaining Cassettes</h5>
+    <div class="row mb-3">
+      <div class="col-md-3"><label class="form-label">2000</label><input type="number" class="form-control" name="r2000" value="<%= atm.getN2000() %>"></div>
+      <div class="col-md-3"><label class="form-label">500</label><input type="number" class="form-control" name="r500" value="<%= atm.getN500() %>"></div>
+      <div class="col-md-3"><label class="form-label">200</label><input type="number" class="form-control" name="r200" value="<%= atm.getN200() %>"></div>
+      <div class="col-md-3"><label class="form-label">100</label><input type="number" class="form-control" name="r100" value="<%= atm.getN100() %>"></div>
+    </div>
+    <div class="row mb-3">
+      <div class="col-md-3"><label class="form-label">50</label><input type="number" class="form-control" name="r50" value="<%= atm.getN50() %>"></div>
+    </div>
+
+    <!-- Add Physical Cash -->
+    <h5 class="mt-4">Add Physical Cash</h5>
+    <div class="row mb-3">
+      <div class="col-md-2"><label class="form-label">2000</label><input type="number" class="form-control" id="n2000" name="n2000" value="0"></div>
+      <div class="col-md-2"><label class="form-label">500</label><input type="number" class="form-control" id="n500" name="n500" value="0"></div>
+      <div class="col-md-2"><label class="form-label">200</label><input type="number" class="form-control" id="n200" name="n200" value="0"></div>
+      <div class="col-md-2"><label class="form-label">100</label><input type="number" class="form-control" id="n100" name="n100" value="0"></div>
+      <div class="col-md-2"><label class="form-label">50</label><input type="number" class="form-control" id="n50" name="n50" value="0"></div>
+      <div class="col-md-2"><label class="form-label">Total</label><input type="number" class="form-control" id="addTotal" name="addTotal" readonly></div>
+    </div>
+
+    <!-- Closing -->
+    <h5 class="mt-4">Closing Details</h5>
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label class="form-label">ATM Replenished</label>
+        <input type="text" class="form-control" name="replenished" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Net Closing Balance</label>
+        <input type="number" class="form-control" name="closing_bal" id="closing_bal" required>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary px-4" name="task" value="atm">Submit</button>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Auto Calculation for Physical Cash -->
+<script>
+function calcTotal() {
+  let total =
+    (2000 * (parseInt(document.getElementById("n2000").value) || 0)) +
+    (500  * (parseInt(document.getElementById("n500").value) || 0)) +
+    (200  * (parseInt(document.getElementById("n200").value) || 0)) +
+    (100  * (parseInt(document.getElementById("n100").value) || 0)) +
+    (50   * (parseInt(document.getElementById("n50").value) || 0));
+  document.getElementById("addTotal").value = total;
+}
+document.querySelectorAll("#n2000,#n500,#n200,#n100,#n50").forEach(inp => {
+  inp.addEventListener("input", calcTotal);
+});
+</script>
 </body>
 </html>
